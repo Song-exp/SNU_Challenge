@@ -17,6 +17,8 @@
 ---
 
 ## 2. 데이터 배치 (Data Layout)
+대회 데이터와 그 가공본(보조 CSV, holdout 분할, 제출 파일, 프레임 이미지)은 저장소에 포함하지 않습니다.
+
 기본 실행을 위해 데이터는 프로젝트 루트의 `./data/` 경로에 배치합니다:
 ```
 ./data/
@@ -54,7 +56,7 @@ python final_code/INFER_ONLY_K4.py --data ./data --adapter ./weights/adapter_8b_
 ---
 
 ## 5. 학습 재현 (Training Reproduction)
-1. **전처리 준비**: Gemma 라벨 및 aux 데이터세트를 기반으로 `aug_weights` 준비 (산출물 `./aux/` 동봉)
+1. **전처리 준비**: Gemma 라벨 및 aux 데이터세트를 기반으로 `aug_weights` 준비 (산출물 `./aux/`는 저장소 미포함)
 2. **학습 실행**:
    ```bash
    python final_code/FINAL_8B_v2.py --data ./data --aux ./aux --out ./weights/adapter_8b_final --ckpt ./outputs/ckpt
@@ -66,7 +68,7 @@ python final_code/INFER_ONLY_K4.py --data ./data --adapter ./weights/adapter_8b_
 ## 6. 디렉토리 구조 (Directory Map)
 * `final_code/`: 제출 파이프라인 진입점 및 상대 경로 실행 스크립트
 * `weights/`: 최종 LoRA 어댑터 가중치 (`adapter_8b_final`)
-* `aux/`: 학습 및 증강 보조 자료 (`aug_weights_exp16.csv`, `snu_clip_features.csv`, `holdout_300.csv`)
+* `aux/`: 학습 및 증강 보조 자료 (`aug_weights_exp16.csv`, `snu_clip_features.csv`, `holdout_300.csv`) — 저장소 미포함
 * `outputs_evidence/`: 보고서 서술 및 수치 재현 근거 원장 CSV
 * `scripts/`: 실험 및 정밀 분석 인프라 스크립트
 * `eda/`: 탐색적 데이터 분석(EDA) 아카이브
@@ -79,4 +81,4 @@ python final_code/INFER_ONLY_K4.py --data ./data --adapter ./weights/adapter_8b_
 `outputs_evidence/` 디렉터리 내 수치 검증 근거 파일:
 * `experiments.csv`: 전 실험 이력 및 리더보드/Holdout 측정 원장
 * `submission_diff_by_type.csv`: 977 vs 1488 step 및 유형별 분석 수치
-* `all_untrained_items_raw.csv`: 미학습 피처 및 타입 분류 결과
+* `all_untrained_items_raw.csv`: 미학습 피처 및 타입 분류 결과 (저장소 미포함)

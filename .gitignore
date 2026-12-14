@@ -74,3 +74,7 @@ train___Ϸ_.csv
 !weights/adapter_8b_final/
 !weights/adapter_8b_final/**
 
+
+# 대회 데이터 프레임 이미지
+scratch/high_dist_debug/
+eda/snu_challenge_data_examples.jpg
